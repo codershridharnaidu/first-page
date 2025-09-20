@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShoeKart - Your Perfect Pair Awaits</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif; /* A more modern font */
+    }
+
+    /* Top sales strip */
+    .top-strip {
+      background: linear-gradient(90deg, #ff512f, #dd2476);
+      color: white;
+      font-weight: 500;
+      padding: 8px 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .top-strip span {
+      display: inline-block;
+      white-space: nowrap;
+      animation: moveText 30s linear infinite, glow 2s ease-in-out infinite alternate;
+      padding-left: 100%; /* Ensures seamless loop */
+    }
+    @keyframes moveText {
+      0%   { transform: translateX(0%); }
+      100% { transform: translateX(-200%); } /* Adjust based on text length */
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 5px #fff, 0 0 10px #ff4081; }
+      to   { text-shadow: 0 0 15px #ffccbc, 0 0 25px #ff80ab; }
+    }
+
+    /* Navbar styling */
+    .navbar {
+      background-color: #ffffff;
+    }
+    .navbar-brand {
+      font-weight: bold;
+      color: #dd2476 !important;
+      font-size: 1.6rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .shoe-bounce {
+      color: #ff512f;
+      font-size: 1.8rem;
+      animation: shoeBounce 2s infinite;
+    }
+    @keyframes shoeBounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-8px) rotate(-10deg); }
+      60% { transform: translateY(-4px) rotate(10deg); }
+    }
+    .nav-link {
+      font-weight: 500;
+      color: #333 !important;
+      transition: transform 0.3s ease, color 0.3s ease;
+      margin: 0 10px;
+    }
+    .nav-link:hover {
+      color: #dd2476 !important;
+      transform: scale(1.1);
+    }
+    .navbar-nav .nav-link i {
+      font-size: 1.2rem;
+    }
+
+    /* Carousel images */
+    .carousel-item img {
+      height: 500px;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    /* Overlay text on carousel */
+    .carousel-caption {
+      bottom: 10%;
+      background: rgba(0,0,0,0.3);
+      padding: 20px;
+      border-radius: 10px;
+    }
+    .carousel-caption h2 {
+      font-size: 3rem;
+      font-weight: bold;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+    }
+    .carousel-caption p {
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+    }
+    .btn-shop {
+      background: linear-gradient(90deg, #ff512f, #dd2476);
+      color: #fff;
+      font-weight: 500;
+      padding: 12px 30px;
+      border-radius: 30px;
+      border: none;
+      transition: 0.3s;
+    }
+    .btn-shop:hover {
+      background: linear-gradient(90deg, #dd2476, #ff512f);
+      transform: scale(1.05);
+      box-shadow: 0 4px 15px rgba(221, 36, 118, 0.4);
+    }
+
+    /* General Section Styling */
+    .section-title {
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 40px;
+      position: relative;
+      padding-bottom: 10px;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, #ff512f, #dd2476);
+      border-radius: 2px;
+    }
+    
+    /* Why Choose Us Section */
+    .feature-box {
+      padding: 30px;
+      border-radius: 10px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .feature-box:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    .feature-box .icon {
+      font-size: 3rem;
+      background: -webkit-linear-gradient(45deg, #ff512f, #dd2476);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 15px;
+    }
+
+    /* Product Card Styling */
+    .product-card {
+      border: none;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+    .product-card .card-img-top {
+      height: 220px;
+      object-fit: cover;
+    }
+    .product-card .card-body {
+      padding: 20px;
+    }
+    .product-card .card-title {
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #333;
+    }
+    .product-card .price {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #dd2476;
+    }
+    .product-card .price .old-price {
+      text-decoration: line-through;
+      color: #999;
+      font-weight: 400;
+      font-size: 0.9rem;
+      margin-left: 8px;
+    }
+    .product-card .ratings {
+      color: #ffc107;
+      font-size: 0.9rem;
+    }
+
+    /* Promotional Banner */
+    .promo-banner {
+      background: url('https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') no-repeat center center;
+      background-size: cover;
+      padding: 100px 0;
+      color: #fff;
+      background-attachment: fixed;
+      position: relative;
+    }
+    .promo-banner::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(221, 36, 118, 0.5);
+    }
+    .promo-banner .container {
+        position: relative;
+        z-index: 2;
+    }
+    .promo-banner h2 {
+      font-size: 2.8rem;
+      font-weight: bold;
+    }
+
+    /* Testimonials */
+    .testimonial-card {
+      background-color: #f8f9fa;
+      padding: 30px;
+      border-radius: 10px;
+      border-left: 5px solid #dd2476;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    .testimonial-card img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+    .testimonial-card .name {
+      font-weight: 600;
+      color: #333;
+    }
+    .testimonial-card .position {
+      font-size: 0.9rem;
+      color: #777;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: #2c2c2c;
+      color: #ccc;
+      padding: 60px 0 20px;
+    }
+    .footer h5 {
+      color: #fff;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+    .footer a {
+      color: #ccc;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer a:hover {
+      color: #ff512f;
+    }
+    .footer .list-unstyled li {
+      margin-bottom: 10px;
+    }
+    .footer .social-icons a {
+      color: #fff;
+      font-size: 1.5rem;
+      margin-right: 15px;
+      transition: transform 0.3s;
+    }
+    .footer .social-icons a:hover {
+      transform: scale(1.2);
+    }
+    .footer .bottom-bar {
+      border-top: 1px solid #444;
+      padding-top: 20px;
+      margin-top: 40px;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="top-strip">
+  <span>🎉 Festive Offer: Flat 40% OFF | 🛍 Buy 2 Get 1 Free | 🚚 Free Delivery on Orders Above ₹999 | 🎓 Extra 10% OFF for Students</span>
+</div>
+
+<nav class="navbar navbar-expand-lg shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <i class="fas fa-shoe-prints shoe-bounce"></i>
+      ShoeKart
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item"><a class="nav-link" href="#">NEW</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">MEN</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">WOMEN</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">KIDS</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">OFFERS</a></li>
+      </ul>
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-search"></i></a></li>
+        <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-user"></i></a></li>
+        <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-shopping-cart"></i> (0)</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div id="shoeCarousel" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="https://believeintherun.com/wp-content/uploads/2023/06/asics-magic-speed-3-feature.jpg" class="d-block w-100" alt="Running Shoes">
+      <div class="carousel-caption">
+        <h2>Step into Comfort</h2>
+        <p>Premium Running Shoes starting at just ₹1,299</p>
+        <a href="#" class="btn btn-shop">Shop Now</a>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" class="d-block w-100" alt="Sneakers">
+      <div class="carousel-caption">
+        <h2>Trendy Sneakers</h2>
+        <p>Flat 40% OFF this Festive Season</p>
+        <a href="#" class="btn btn-shop">Explore Collection</a>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="https://images.unsplash.com/photo-1539185441755-769473a23570?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTZ8fHNob2VzfGVufDB8fDB8fHww" class="d-block w-100" alt="Sports Shoes">
+      <div class="carousel-caption">
+        <h2>Sports Collection</h2>
+        <p>Boost Your Performance with the Best Gear</p>
+        <a href="#" class="btn btn-shop">Discover More</a>
+      </div>
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#shoeCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#shoeCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+<div class="container my-5 py-5">
+  <div class="row text-center">
+    <div class="col-lg-3 col-md-6 mb-4">
+      <div class="feature-box">
+        <div class="icon"><i class="fas fa-truck-fast"></i></div>
+        <h4>Free Shipping</h4>
+        <p>On all orders above ₹999 across India.</p>
+      </div>
+    </div>
+    <div class="col-lg-3 col-md-6 mb-4">
+      <div class="feature-box">
+        <div class="icon"><i class="fas fa-undo-alt"></i></div>
+        <h4>Easy Returns</h4>
+        <p>15-day hassle-free return and exchange policy.</p>
+      </div>
+    </div>
+    <div class="col-lg-3 col-md-6 mb-4">
+      <div class="feature-box">
+        <div class="icon"><i class="fas fa-shield-alt"></i></div>
+        <h4>Secure Payments</h4>
+        <p>100% secure payments with popular gateways.</p>
+      </div>
+    </div>
+    <div class="col-lg-3 col-md-6 mb-4">
+      <div class="feature-box">
+        <div class="icon"><i class="fas fa-medal"></i></div>
+        <h4>Premium Quality</h4>
+        <p>Crafted with the finest materials for comfort.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container my-5">
+  <h2 class="section-title text-center">New Arrivals</h2>
+  <div class="row g-4">
+    <div class="col-lg-3 col-md-6">
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8c2hvZXN8ZW58MHx8MHx8fDA%3D" class="card-img-top" alt="Shoe Name">
+        <div class="card-body text-center">
+          <h5 class="card-title">Urban Runner Pro</h5>
+          <div class="ratings mb-2">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+          </div>
+          <p class="price">₹2,499 <span class="old-price">₹3,999</span></p>
+          <a href="#" class="btn btn-shop">Add to Cart</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8c2hvZXN8ZW58MHx8MHx8fDA%3D" class="card-img-top" alt="Shoe Name">
+        <div class="card-body text-center">
+          <h5 class="card-title">Aero-Stride Sneakers</h5>
+          <div class="ratings mb-2">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+          </div>
+          <p class="price">₹1,999 <span class="old-price">₹2,999</span></p>
+          <a href="#" class="btn btn-shop">Add to Cart</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fHNob2VzfGVufDB8fDB8fHww" class="card-img-top" alt="Shoe Name">
+        <div class="card-body text-center">
+          <h5 class="card-title">Classic Canvas High-Tops</h5>
+          <div class="ratings mb-2">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="price">₹1,599 <span class="old-price">₹2,499</span></p>
+          <a href="#" class="btn btn-shop">Add to Cart</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1595341888016-a392ef81b7de?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTl8fHNob2VzfGVufDB8fDB8fHww" class="card-img-top" alt="Shoe Name">
+        <div class="card-body text-center">
+          <h5 class="card-title">Street-Style Vibe</h5>
+          <div class="ratings mb-2">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i><i class="far fa-star"></i>
+          </div>
+          <p class="price">₹2,999 <span class="old-price">₹4,499</span></p>
+          <a href="#" class="btn btn-shop">Add to Cart</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="promo-banner my-5 text-center">
+    <div class="container">
+        <h2 class="text-uppercase">The Monsoon Collection</h2>
+        <p class="lead my-3">Water-resistant, high-grip shoes to conquer the rains in style. Starting at just ₹1,499.</p>
+        <a href="#" class="btn btn-shop">Shop The Collection</a>
+    </div>
+</div>
+
+<div class="container my-5 py-5">
+  <h2 class="section-title text-center">Our Best Sellers</h2>
+  <div class="row g-4">
+    <div class="col-lg-3 col-md-6">
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjJ8fHNob2VzfGVufDB8fDB8fHww" class="card-img-top" alt="Shoe Name">
+        <div class="card-body text-center">
+          <h5 class="card-title">Vintage Floral Canvas</h5>
+          <div class="ratings mb-2">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="price">₹1,799 <span class="old-price">₹2,599</span></p>
+          <a href="#" class="btn btn-shop">Add to Cart</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?q=80&w=2080&auto=format&fit=crop"  class="card-img-top" alt="Shoe Name">
+        <div class="card-body text-center">
+          <h5 class="card-title">Sky-Run Lite</h5>
+          <div class="ratings mb-2">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+          </div>
+          <p class="price">₹3,499 <span class="old-price">₹4,999</span></p>
+          <a href="#" class="btn btn-shop">Add to Cart</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mzd8fHNob2VzfGVufDB8fDB8fHww" class="card-img-top" alt="Shoe Name">
+        <div class="card-body text-center">
+          <h5 class="card-title">Chunky Street Sneakers</h5>
+          <div class="ratings mb-2">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+          </div>
+          <p class="price">₹2,199 <span class="old-price">₹3,299</span></p>
+          <a href="#" class="btn btn-shop">Add to Cart</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8c2hvZXN8ZW58MHx8MHx8fDA%3D" class="card-img-top" alt="Shoe Name">
+        <div class="card-body text-center">
+          <h5 class="card-title">Flex-Comfort Trainers</h5>
+          <div class="ratings mb-2">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+          </div>
+          <p class="price">₹2,899 <span class="old-price">₹3,999</span></p>
+          <a href="#" class="btn btn-shop">Add to Cart</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-4 col-md-6 mb-4">
+        <h5><i class="fas fa-shoe-prints"></i> ShoeKart</h5>
+        <p>Your one-stop shop for the latest and greatest in footwear. Find your perfect pair today with our wide range of stylish and comfortable shoes.</p>
+        <div class="social-icons mt-3">
+          <a href="#" class="text-white"><i class="fab fa-facebook"></i></a>
+          <a href="#" class="text-white"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="text-white"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="text-white"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-6 mb-4">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-6 mb-4">
+        <h5>Support</h5>
+        <ul class="list-unstyled">
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Shipping Policy</a></li>
+          <li><a href="#">Returns & Exchange</a></li>
+          <li><a href="#">Track Order</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4 col-md-6 mb-4">
+        <h5>Subscribe to Our Newsletter</h5>
+        <p>Get exclusive offers, new arrival alerts, and style tips delivered to your inbox.</p>
+        <form class="d-flex">
+          <input type="email" class="form-control me-2" placeholder="Enter your email">
+          <button type="submit" class="btn btn-shop">Go</button>
+        </form>
+      </div>
+    </div>
+    <div class="bottom-bar text-center">
+      <p>&copy; 2025 ShoeKart India. All Rights Reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

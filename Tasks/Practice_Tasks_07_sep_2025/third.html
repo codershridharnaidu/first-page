@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CSS Gradient Examples</title>
+  <style>
+    /* 1. Circular button (blue → white) */
+    .btn-circle {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;   /* makes it circular */
+      border: none;
+      cursor: pointer;
+      background: radial-gradient(circle, blue, white);
+      font-weight: bold;
+    }
+
+    /* 2. Ellipse radial gradient background */
+    .ellipse-box {
+      width: 200px;
+      height: 120px;
+      background: radial-gradient(ellipse, lightblue, white);
+      border: 1px solid black;
+    }
+
+    /* 3. Radial gradient in top-left corner */
+    .corner-box {
+      width: 200px;
+      height: 120px;
+      background: radial-gradient(circle at top left, lightgreen, white);
+      border: 1px solid black;
+    }
+
+    /* 4. Rainbow-style circular gradient */
+    .rainbow-circle {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: conic-gradient(red, orange, yellow, green, blue, indigo, violet, red);
+      border: 2px solid black;
+    }
+
+    div, button { margin-bottom: 40px; }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Circular button -->
+  <button class="btn-circle">Click</button>
+
+  <!-- 2. Ellipse radial gradient -->
+  <div class="ellipse-box">Ellipse Gradient</div>
+
+  <!-- 3. Radial gradient top-left -->
+  <div class="corner-box">Top-left Gradient</div>
+
+  <!-- 4. Rainbow circle -->
+  <div class="rainbow-circle"></div>
+
+</body>
+</html>

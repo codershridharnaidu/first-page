@@ -1,0 +1,16 @@
+/* Universal selector: makes every element's font color black */
+* {
+    color: black;
+}
+
+h2 {
+    background-color: lightgray;
+}
+
+.highlight {
+    background-color: pink;
+}
+
+#footer {
+    color: green;
+}

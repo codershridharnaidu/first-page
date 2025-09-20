@@ -1,0 +1,45 @@
+/* ========== Attribute Selectors ========== */
+a[target] {
+  color: red;       /* links with target attribute */
+}
+
+a[href$=".pdf"] {
+  color: purple;    /* links ending with .pdf */
+  text-decoration: none;
+}
+
+input[type="password"] {
+  border: 2px solid red;
+}
+
+/* ========== Pseudo-classes ========== */
+a:hover {
+  background-color: yellow; /* highlight link on hover */
+}
+
+li:first-child {
+  font-weight: bold;
+}
+
+li:last-child {
+  color: green;
+}
+
+li:nth-child(2) {
+  text-decoration: underline;
+}
+
+/* ========== Pseudo-elements ========== */
+.para::first-letter {
+  font-size: 30px;
+  color: blue;
+}
+
+.para::first-line {
+  font-weight: bold;
+}
+
+.para::after {
+  content: " (Keep practicing!)";
+  color: orange;
+}

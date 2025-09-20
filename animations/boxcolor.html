@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Changing Box</title>
+  <style>
+    .box {
+      width: 150px;
+      height: 150px;
+      background-color: red;
+      margin: 50px auto;
+      border-radius: 10px;
+      animation: colorChange 8s infinite; /* 8s for 4 colors, change every 2s */
+    }
+
+    @keyframes colorChange {
+      0%   { background-color: red; }
+      25%  { background-color: blue; }
+      50%  { background-color: green; }
+      75%  { background-color: orange; }
+      100% { background-color: red; }
+    }
+
+    .move-box {
+    width: 100px;
+    height: 100px;
+    background: purple;
+    position: relative;
+    animation: slide 4s infinite linear alternate;
+  }
+
+  @keyframes slide {
+    from { left: 0; }
+    to   { left: 300px; }
+  }
+
+  .ball {
+    width: 80px;
+    height: 80px;
+    background: crimson;
+    border-radius: 50%;
+    position: relative;
+    animation: bounce 2s infinite ease-in-out;
+  }
+
+  @keyframes bounce {
+    0%, 100% { top: 0; }
+    50%      { top: 200px; }
+  }
+  .fade-text {
+    font-size: 28px;
+    font-weight: bold;
+    text-align: center;
+    animation: fade 4s infinite;
+  }
+
+  @keyframes fade {
+    0%, 100% { opacity: 0; }
+    50%      { opacity: 1; }
+  }
+  .combo {
+    width: 100px;
+    height: 100px;
+    position: relative;
+    animation: move 4s infinite alternate, colorChange 4s infinite;
+  }
+
+  @keyframes move {
+    from { left: 0; }
+    to   { left: 300px; }
+  }
+
+  @keyframes colorChange {
+    0%   { background-color: red; }
+    50%  { background-color: yellow; }
+    100% { background-color: blue; }
+  }
+  </style>
+</head>
+<body>
+  <div class="box"></div>
+  <div class="move-box"></div>
+  <div class="ball"></div>
+  <p class="fade-text">Hello, I fade in and out!</p>
+  <div class="combo"></div>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<form>
+  <!-- Header -->
+  <fieldset>
+    <legend>GRN Details</legend>
+    <label>GRN No</label><input type="text" name="in_no" readonly />
+    <label>Date of Receipt</label><input type="date" name="in_date" required />
+    <label>Status</label>
+    <select name="status" required>
+      <option>Pending QC</option>
+      <option>Approved</option>
+      <option>Rejected</option>
+    </select>
+    <label>Receiving Location</label
+    ><input type="text" name="receiving_location" />
+  </fieldset>
+  <!-- Supplier & References -->
+  <fieldset>
+    <legend>Supplier & References</legend>
+    <label>Supplier</label
+    ><input list="supplierList" name="supplier_id" required />
+    <datalist id="supplierList"></datalist> <label>PO No</label
+    ><input type="text" name="po_no" /> <label>Delivery Note</label
+    ><input type="text" name="delivery_note" /> <label>Invoice No</label
+    ><input type="text" name="bill_no" /> <label>Invoice Date</label
+    ><input type="date" name="bill_date" />
+  </fieldset>
+  <!-- Delivery -->
+  <fieldset>
+    <legend>Delivery</legend>
+    <label>Delivery Date/Time</label
+    ><input type="datetime-local" name="delivery_datetime" />
+    <label>Vehicle No</label><input type="text" name="vehicle_no" />
+    <label>Condition Notes</label><textarea name="condition_notes"></textarea>
+    <label>Remarks</label><textarea name="remarks"></textarea>
+  </fieldset>
+  <!-- Items -->
+  <fieldset>
+    <legend>Items</legend>
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Code</th>
+          <th>Batch</th>
+          <th>Mfg</th>
+          <th>Exp</th>
+          <th>Qty</th>
+          <th>UOM</th>
+          <th>Rate</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody id="itemsBody">
+        <tr>
+          <td><input list="itemList" name="item_id[]" required /></td>
+          <td><input type="text" name="product_code[]" /></td>
+          <td><input type="text" name="batch_no[]" /></td>
+          <td><input type="date" name="mfg_date[]" /></td>
+          <td><input type="date" name="exp_date[]" /></td>
+          <td>
+            <input type="number" step="0.001" name="quantity[]" required />
+          </td>
+          <td>
+            <select name="unit[]" required>
+              <option value="">Select</option>
+              <option>kg</option>
+              <option>pcs</option>
+              <option>l</option>
+            </select>
+          </td>
+          <td><input type="number" step="0.01" name="rate[]" /></td>
+          <td><input type="number" step="0.01" name="total[]" readonly /></td>
+        </tr>
+      </tbody>
+    </table>
+    <button type="button" id="addRow">+ Add Item</button>
+  </fieldset>
+  <!-- QC -->
+  <fieldset>
+    <legend>QC</legend>
+    <label>Accepted Qty (total)</label
+    ><input type="number" step="0.001" name="accepted_total" />
+    <label>Rejected Qty (total)</label
+    ><input type="number" step="0.001" name="rejected_total" />
+    <label>Rejection Reason</label><input type="text" name="rejection_reason" />
+  </fieldset>
+  <!-- Totals -->
+  <fieldset>
+    <legend>Totals</legend>
+    <label>Subtotal</label
+    ><input type="number" step="0.01" name="subtotal" readonly />
+    <label>Tax %</label><input type="number" step="0.01" name="tax_percent" />
+    <label>Tax Amount</label
+    ><input type="number" step="0.01" name="tax_amount" readonly />
+    <label>Grand Total</label
+    ><input type="number" step="0.01" name="grand_total" readonly />
+  </fieldset>
+  <!-- Acknowledgement -->
+  <fieldset>
+    <legend>Acknowledgement</legend>
+    <label>Receiver Name</label><input type="text" name="receiver_name" />
+    <label>Signature</label><input type="text" name="receiver_signature" />
+    <label>Attachments</label
+    ><input type="file" name="attachments[]" multiple />
+  </fieldset>
+  <button type="submit">Save GRN</button>
+</form>

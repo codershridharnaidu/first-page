@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CSS Transition Examples</title>
+  <style>
+    /* 1. Button changes background smoothly on hover */
+    .btn {
+      padding: 12px 24px;
+      background: steelblue;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background 0.5s; /* smooth background change */
+    }
+    .btn:hover {
+      background: tomato;
+    }
+
+    /* 2. Box grows in size when hovered */
+    .grow-box {
+      width: 100px;
+      height: 100px;
+      background: seagreen;
+      transition: transform 0.5s;
+    }
+    .grow-box:hover {
+      transform: scale(1.5); /* grow */
+    }
+
+    /* 3. Try all timing functions */
+    .timing {
+      width: 100px;
+      height: 50px;
+      background: lightcoral;
+      margin: 10px;
+      transition: width 1s;
+    }
+    .timing:hover {
+      width: 200px;
+    }
+    .ease    { transition-timing-function: ease; }
+    .linear  { transition-timing-function: linear; }
+    .easein  { transition-timing-function: ease-in; }
+    .easeout { transition-timing-function: ease-out; }
+
+    /* 4. Apply 1s delay before transition starts */
+    .delay-box {
+      width: 100px;
+      height: 100px;
+      background: gold;
+      transition: background 1s ease 1s; /* 1s delay */
+    }
+    .delay-box:hover {
+      background: darkorange;
+    }
+
+    /* 5. Multiple transitions: background + transform + border-radius */
+    .multi-box {
+      width: 100px;
+      height: 100px;
+      background: plum;
+      transition: background 0.5s, transform 0.5s, border-radius 0.5s;
+    }
+    .multi-box:hover {
+      background: purple;
+      transform: rotate(45deg) scale(1.2);
+      border-radius: 50%;
+    }
+
+    div, button { margin-bottom: 40px; }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Button hover color -->
+  <button class="btn">Hover Me</button>
+
+  <!-- 2. Growing box -->
+  <div class="grow-box"></div>
+
+  <!-- 3. Timing functions -->
+  <div class="timing ease">ease</div>
+  <div class="timing linear">linear</div>
+  <div class="timing easein">ease-in</div>
+  <div class="timing easeout">ease-out</div>
+
+  <!-- 4. Delay before transition -->
+  <div class="delay-box">Delay</div>
+
+  <!-- 5. Multiple transitions -->
+  <div class="multi-box"></div>
+
+</body>
+</html>

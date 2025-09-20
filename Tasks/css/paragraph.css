@@ -1,0 +1,28 @@
+/* 1. Underlined paragraph */
+.underline-text {
+    text-decoration: underline;
+    font-size: 18px;
+}
+
+/* 2. Link without underline */
+.no-underline {
+    text-decoration: none;
+    color: blue;
+}
+
+/* 3. Heading with line-through */
+.line-through {
+    text-decoration: line-through;
+    color: darkred;
+}
+
+/* 4. Sub-heading with overline */
+.overline {
+    text-decoration: overline;
+    color: darkgreen;
+}
+
+
+*{
+    font-family: 'Rubik Dirt', sans-serif;
+}

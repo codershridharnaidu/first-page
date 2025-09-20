@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Portfolio</title>
+</head>
+<body>
+  <header id="top">
+    <h1>My Portfolio</h1>
+    <nav aria-label="Primary">
+      <a href="#about">About</a> |
+      <a href="#education">Education</a> |
+      <a href="#skills">Skills</a> |
+      <a href="#gallery">Gallery</a> |
+      <a href="#contact">Contact</a>
+    </nav>
+    <hr />
+  </header>
+
+  <main>
+    <section id="about">
+      <h2>About Me</h2>
+      <p>
+        Hello! I'm <strong>Shridhar Nagesh Naidu</strong>, an aspiring web developer who loves clean,
+        accessible markup and building simple, user-friendly experiences. I'm
+        currently focusing on HTML fundamentals and creating polished, semantic pages.
+      </p>
+    </section>
+
+    <hr />
+
+    <section id="education">
+      <h2>Education</h2>
+      <table border="1" cellpadding="8" cellspacing="0">
+        <caption>Academic Details</caption>
+        <thead>
+          <tr>
+            <th colspan="4">Qualifications Summary</th>
+          </tr>
+          <tr>
+            <th>Degree / Class</th>
+            <th>Institution</th>
+            <th>Year</th>
+            <th>Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>BTech in Information Technology</td>
+            <td>Dr. Babasaheb Ambedkar Technological University, Lonere</td>
+            <td>2025</td>
+            <td>Pursuing</td>
+          </tr>
+          <tr>
+            <td>Diploma</td>
+            <td>Institute of Petrochemical Engineering, Lonere</td>
+            <td>2022</td>
+            <td>8.8 CGPA</td>
+          </tr>
+          <tr>
+            <td>Class X</td>
+            <td>Yashwant English Medium School</td>
+            <td>2019</td>
+            <td>72%</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="4">* Recently joined SevenMentor for my future growth.</td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <hr />
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <ul>
+        <li>Problem Solving</li>
+        <li>Teamwork</li>
+        <li>Learning new things fast</li>
+        <li>Communication</li>
+        <li>Time Management</li>
+      </ul>
+    </section>
+
+    <hr />
+
+    <section id="gallery">
+      <h2>Photo Gallery</h2>
+      <p>Some Photos of Cute Animals:</p>
+      <figure>
+        <img src="cute animal img/3d-rendering-tiger-cub.jpg" alt="Tiger baby image" width="400" height="400" />
+        <figcaption>A cute tiger.</figcaption>
+      </figure>
+      <figure>
+        <img src="cute animal img/cute-possum-with-flowers.jpg" alt="Mouse image" width="600" height="360" />
+        <figcaption>A mice with flowers in hand.</figcaption>
+      </figure>
+      <figure>
+        <img src="cute animal img/happy-3d-cartoon-animal-outdoors-grassland.jpg" alt="Baby Panda image" width="600" height="360" />
+        <figcaption>A small baby panda sitting in the flower garden.</figcaption>
+      </figure>
+    </section>
+
+    <hr>
+
+    <section id="contact">
+      <h2>Contact Me</h2>
+      <form action="mailto:shridharnaiduedu@gmail.com" method="post">
+        <p>
+          <label for="name">Name</label><br />
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Enter your full name"
+            required
+            autocomplete="name"
+          />
+        </p>
+        <p>
+          <label for="email">Email</label><br />
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="you@example.com"
+            required
+            autocomplete="email"
+          />
+        </p>
+        <p>
+          <label for="message">Message</label><br />
+          <textarea
+            id="message"
+            name="message"
+            placeholder="Write your message here..."
+            rows="6"
+            cols="40"
+            required
+          ></textarea>
+        </p>
+        <p>
+          <button type="submit">Send Message</button>
+          <button type="reset">Clear</button>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <hr />
+
+  <footer>
+    <p>
+      © <span id="year">2025</span> Shridhar Nagesh Naidu ·
+      <a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</a> ·
+      <a href="https://github.com" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://x.com" target="_blank" rel="noopener">X</a>
+    </p>
+    <p><a href="#top">Back to top ↑</a></p>
+  </footer>
+</body>
+</html>

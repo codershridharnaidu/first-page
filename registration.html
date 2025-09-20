@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration Form</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f4f4f4;">
+  <h2 style="text-align:center; color:#333;">Registration Form</h2>
+  <form style="width: 400px; margin: auto; background: #ddd; padding: 20px; border-radius: 8px;">
+    
+    <p>
+      <label>First Name:<br>
+        <input type="text" name="firstname" placeholder="Enter First Name" required style="width:100%; padding:5px;">
+      </label>
+    </p>
+    <p>
+      <label>Last Name:<br>
+        <input type="text" name="lastname" placeholder="Enter Last Name" required style="width:100%; padding:5px;">
+      </label>
+    </p>
+
+    <p>
+      <label>Age:<br>
+        <input type="number" name="age" placeholder="Enter age" required style="width:100%; padding:5px;">
+      </label>
+    </p>
+    <p>
+      <label>Contact No:<br>
+        <input type="tel" name="contact" placeholder="Enter contact number" required style="width:100%; padding:5px;">
+      </label>
+    </p>
+
+    <p>
+      <label>Email:<br>
+        <input type="email" name="email" placeholder="Enter mail id" required style="width:100%; padding:5px;">
+      </label>
+    </p>
+    <p>
+      <label>Password:<br>
+        <input type="password" name="password" placeholder="Enter password" required style="width:100%; padding:5px;">
+      </label>
+    </p>
+
+    <p>
+      Gender:<br>
+      <label><input type="radio" name="gender" value="male"> Male</label>
+      <label><input type="radio" name="gender" value="female"> Female</label>
+    </p>
+
+    <p>
+      <label>City:<br>
+        <select name="city" style="width:100%; padding:5px;">
+          <option>Pune</option>
+          <option>Mumbai</option>
+          <option>Delhi</option>
+          <option>Bangalore</option>
+        </select>
+      </label>
+    </p>
+
+    <p>
+      Hobbies:<br>
+      <label><input type="checkbox" name="hobby" value="dancing"> Dancing</label>
+      <label><input type="checkbox" name="hobby" value="reading"> Reading</label>
+      <label><input type="checkbox" name="hobby" value="singing"> Singing</label>
+      <label><input type="checkbox" name="hobby" value="playing"> Playing</label>
+    </p>
+
+    <p>
+      <label>DOB:<br>
+        <input type="date" name="dob" style="width:100%; padding:5px;">
+      </label>
+    </p>
+
+    <p>
+      <label>Resume:<br>
+        <input type="file" name="resume" style="width:100%;">
+      </label>
+    </p>
+
+    <p>
+      <textarea name="message" rows="5" cols="40" placeholder="Write your message here..." style="width:100%; padding:5px;"></textarea>
+    </p>
+
+    <p style="text-align:center;">
+      <button type="submit" style="padding:8px 15px; background:#4CAF50; color:white; border:none;">Registration</button>
+      <button type="reset" style="padding:8px 15px; background:#f44336; color:white; border:none;">Reset</button>
+    </p>
+
+    
+  </form>
+</body>
+</html>

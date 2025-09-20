@@ -1,0 +1,56 @@
+/* General Page Styling */
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    line-height: 1.5;
+}
+
+/* Title */
+.title {
+    text-align: center;
+    color: darkblue;
+    text-decoration: underline;
+}
+
+/* Text Alignment */
+.align-start { text-align: start; }
+.align-end { text-align: end; }
+.align-center { text-align: center; }
+.align-justify { text-align: justify; }
+
+/* Text Decoration */
+.no-decoration a {
+    text-decoration: none;
+    color: red;
+}
+.font-example {
+    font-family: "Georgia", serif;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Units */
+.absolute-unit { font-size: 18px; } /* px is absolute */
+.relative-unit { font-size: 1.5em; } /* em is relative */
+
+/* Spacing */
+.line-height { line-height: 2; }
+.letter-spacing { letter-spacing: 5px; }
+.word-spacing { word-spacing: 20px; }
+.text-indent { text-indent: 50px; }
+
+/* Text Transform */
+.uppercase { text-transform: uppercase; }
+.lowercase { text-transform: lowercase; }
+.capitalize { text-transform: capitalize; }
+
+/* Extra Effects */
+.shadow {
+    font-size: 24px;
+    text-shadow: 2px 2px 5px gray;
+}
+.nowrap {
+    white-space: nowrap;
+    background: #f0f0f0;
+    padding: 5px;
+}

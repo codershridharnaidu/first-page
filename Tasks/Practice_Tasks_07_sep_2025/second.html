@@ -1,0 +1,73 @@
+<!-- 1. Create a button with a linear gradient background (blue → green). -->
+
+<button class="gradient-button">Click Me</button>
+
+<style>
+    .gradient-button {
+        background: linear-gradient(to right, blue, green);
+        color: rgb(255, 255, 255);
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+</style>
+
+<!-- 2.Make a header with diagonal gradient (45deg red → yellow). -->
+
+<h1 class="gradient-header"><center>Hello World</center></h1>
+
+<style>
+    .gradient-header{
+        background: linear-gradient(45deg, red, yellow);
+
+    }
+</style>
+
+<!-- 3. Create a rainbow effect using multiple colors in linear-gradient. -->
+
+<div class="rainbow"></div>
+
+<style>
+    .rainbow{
+        background: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet);
+        height: 100px;
+        width: 100%;
+    }
+</style>
+
+<!-- 4. Design diagonal stripes using repeating-linear-gradient. -->
+
+<div class="diagonal-stripes"></div>
+
+<style>
+    .diagonal-stripes {
+        background: repeating-linear-gradient(
+            45deg,
+            red,
+            blue,
+            orange,
+            green
+        );
+        height: 100px;
+        width: 100%;
+    }
+</style>
+
+<!-- 5. Apply repeating-linear-gradient to a background wallpaper. -->
+
+<div class="wallpaper"></div>
+
+<style>
+    .wallpaper {
+        background: repeating-linear-gradient(
+            45deg,
+            lightblue,
+            lightblue 10px,
+            white 10px,
+            white 20px
+        );
+        height: 100px;
+        width: 100%;
+    }
+</style>

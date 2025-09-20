@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CSS Animation Examples</title>
+  <style>
+    /* 1. Animate a box to change color every 2 seconds */
+    .color-box {
+      width: 100px;
+      height: 100px;
+      background: seagreen;
+      animation: colorChange 2s infinite alternate;
+    }
+    @keyframes colorChange {
+      from { background: seagreen; }
+      to   { background: tomato; }
+    }
+
+    /* 2. Move a div left to right repeatedly */
+    .move-box {
+      width: 100px;
+      height: 100px;
+      background: steelblue;
+      position: relative;
+      animation: moveRight 3s infinite alternate;
+    }
+    @keyframes moveRight {
+      from { left: 0; }
+      to   { left: 200px; }
+    }
+
+    /* 3. Bouncing ball effect */
+    .ball {
+      width: 60px;
+      height: 60px;
+      background: gold;
+      border-radius: 50%;
+      position: relative;
+      animation: bounce 1s infinite alternate ease-in-out;
+    }
+    @keyframes bounce {
+      from { top: 0; }
+      to   { top: 150px; }
+    }
+
+    /* 4. Text fade in and fade out */
+    .fade-text {
+      font-size: 24px;
+      font-weight: bold;
+      animation: fade 2s infinite;
+    }
+    @keyframes fade {
+      0%   { opacity: 0; }
+      50%  { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    /* 5. Combine movement + color change */
+    .combo-box {
+      width: 100px;
+      height: 100px;
+      background: purple;
+      position: relative;
+      animation: combo 3s infinite alternate;
+    }
+    @keyframes combo {
+      0%   { left: 0;   background: purple; }
+      50%  { left: 150px; background: hotpink; }
+      100% { left: 0;   background: purple; }
+    }
+
+    /* spacing */
+    div, p { margin-bottom: 50px; }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Color changing box -->
+  <div class="color-box"></div>
+
+  <!-- 2. Move left to right -->
+  <div class="move-box"></div>
+
+  <!-- 3. Bouncing ball -->
+  <div class="ball"></div>
+
+  <!-- 4. Fade in / Fade out text -->
+  <p class="fade-text">Hello World</p>
+
+  <!-- 5. Movement + color change -->
+  <div class="combo-box"></div>
+
+</body>
+</html>

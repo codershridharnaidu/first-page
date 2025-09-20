@@ -1,0 +1,13 @@
+/* Style for the body and paragraph elements */
+body {
+    background-color: lightblue;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+}
+
+
+p {
+    color: darkblue;
+}
